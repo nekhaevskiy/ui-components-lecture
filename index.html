@@ -1,26 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Shower Presentation Engine</title>
+    <title>UI Components and Styles</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="node_modules/@shower/ribbon/styles/styles.css">
     <style>
+        @font-face{
+            font-family: "telegrotesk-next";
+            font-weight: 400;
+            font-style: normal;
+            font-display: fallback;
+            src: url("assets/telegrotesk-next-regular.woff2") format("woff2");
+        } 
         .shower {
             --slide-ratio: calc(16 / 9);
+        }
+        .btn-wrapper {
+            height: 100px;
+            margin-top: -34px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .btn {
+            background-color: #e20074; 
+            color: #fff; 
+            border: 1px solid #b2005c; 
+            border-radius: 4px; 
+            padding: 6px 23px; 
+            font-size: 18px; 
+            line-height: 1.222; 
+            font-family: 'telegrotesk-next', 
+            sans-serif; cursor: pointer;
+        }
+        .tc {
+            text-align: center;
         }
     </style>
 </head>
 <body class="shower list">
 
     <header class="caption">
-        <h1>Shower Presentation Engine</h1>
-        <p>Yours Truly, Famous Inc.</p>
+        <h1>UI Components and Styles</h1>
+        <p>Yury Nekhaevskiy</p>
     </header>
 
     <section class="slide" id="cover">
-        <h2>Shower Presentation Engine</h2>
-        <p>Brought to you by <a href="http://pepelsbey.net">Vadim Makeev</a></p>
+        <h2>UI Components and Styles</h2>
+        <p>Yury Nekhaevskiy (FE Developer, Team Cuba)</p>
         <figure>
             <img class="cover" src="pictures/cover.jpg" alt="Hands on the orange typewriter in a park">
             <figcaption class="copyright right white">
@@ -47,6 +75,211 @@
                 color: white;
             }
         </style>
+    </section>
+
+    <section class="slide">
+        <h2>Мы не пишем CSS</h2>
+        <p>Мы используем препроцессор <b>Sass</b> и пишем стили в синтаксисе <b>SCSS</b> (Sassy CSS)</p>
+        <ul>
+            <li><a href="https://sass-lang.com/">Документация по Sass</a></li>
+            <li><a href="https://stackoverflow.com/questions/5654447/whats-the-difference-between-scss-and-sass">В чем разница между SCSS и Sass?</a></li>
+        </ul>
+    </section>
+
+    <section class="slide">
+        <h2>Где лежат SCSS-файлы?</h2>
+        <p>Репозиторий <b>frontend</b>, далее:</p>
+        <ul>
+            <li>
+                "Legacy" стили
+                <br>
+                <i>PhoenixFront/Static/src/main/webapp/scss</i>
+            </li>
+            <li>
+                phx-стили
+                <br>
+                <i>PhoenixFront/Static/src/main/front/src/styles</i>
+            </li>
+        </ul>
+    </section>
+
+    <section class="slide">
+        <h2>Демо кнопки с uppercase</h2>
+        <p>
+            <a href="http://localhost:8090/fixed_line/checkout/new-customer/checkout_step2_fixedline.html">Fixedline Checkout Step 2</a>
+        </p>
+    </section>
+
+    <section class="slide">
+        <h2>Как стилизовать кнопку?</h2>
+        <div class="btn-wrapper">
+            <input type="submit" value="Weiter">
+        </div>
+        <pre>
+            <code>&lt;input type="submit" value="Weiter"&gt;</code>
+        </pre>
+    </section>
+
+    <section class="slide">
+        <h2>Инлайн-стили</h2>
+        <div class="btn-wrapper">
+            <input type="submit" value="Weiter" style="background-color: #e20074; color: #fff; border: 1px solid #b2005c; border-radius: 4px; padding: 6px 23px; font-size: 18px; line-height: 1.222; font-family: 'telegrotesk-next', sans-serif; cursor: pointer;">
+        </div>
+        <pre>
+            <code>&lt;input type="submit" value="Weiter" <mark>style="color: #fff;
+background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
+        </pre>
+    </section>
+
+    <section class="slide">
+        <h2>Но есть проблемы...</h2>
+        <table>
+            <tr>
+                <td class="row">Нет псевдо-классов</td>
+                <td>
+                    <span class="next">Нельзя стилизовать случай при наведении</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="row">Нет псевдо-элементов</td>
+                <td>
+                    <span class="next">Нельзя добавить иконку в <code>::before</code></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="row">Нет media-queries</td>
+                <td>
+                    <span class="next">Нельзя изменить только для мобильных</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="row">Нет реиспользуемости</td>
+                <td>
+                    <span class="next">Нужна точно такая же кнопка на другой странице</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="row">Специфичность</td>
+                <td>
+                    <span class="next">Что такое специфичность?</span>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+    <section class="slide">
+        <h2>Что такое специфичность?</h2>
+        <p>Браузер рассчитывает <b>специфичность</b> правил, чтобы решить какие CSS свойства применять к элементу</p>
+        <ul>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity">CSS специфичность на MDN</a></li>
+            <li><a href="https://specifishity.com/">CSS специфичность в картинках</a></li>
+        </ul>
+    </section>
+
+    <section class="slide">
+        <h2>Демо Specificity Wars</h2>
+        <p><a href="https://codepen.io/FranDias/details/LpoMMW">13 способов перебить background-color</a></p>
+    </section>
+
+    <section class="slide">
+        <h2>Классы</h2>
+        <div class="btn-wrapper">
+            <input type="submit" value="Weiter" class="btn">
+        </div>
+        <pre>
+            <code>&lt;input type="submit" value="Weiter" <mark>class="btn"</mark>&gt;</code>
+        </pre>
+        <p>CSS:</p>
+        <pre>
+            <code>.btn {
+    background-color: #e27004;
+    ...</code>
+        </pre>
+    </section>
+
+    <section class="slide">
+        <h2>Преимущества классов</h2>
+        <ul>
+            <li class="next">Есть псевдо-классы</li>
+            <li class="next">Есть псевдо-элементы</li> 
+            <li class="next">Есть media-queries</li>
+            <li class="next">Класс можно добавить к любому тегу</li>
+            <li class="next">Низкая специфичность<span class="next">, но это не всегда</span></li>
+            <li class="next">Можно реиспользовать<span class="next">, но это не точно</span></li>
+        </ul>
+    </section>
+
+    <section class="slide">
+        <h2>Примеры из кода Phoenix</h2>
+        <ul>
+            <li>
+                <code>.basket-page__subheader + <mark>.btn</mark> { ... }</code>
+            </li>
+            <li>
+                <code>.checkout-body .form-row--centered <mark>.btn</mark> { ... }</code>
+            </li>
+            <li>
+                <code>.extra_details__info.extra_details__info--no-image .extra_details__action-bar <mark>.btn</mark> { ... }</code>
+            </li>
+        </ul>
+    </section>
+
+    <section class="slide">
+        <h2>Что напоминает этот код?</h2>
+    </section>
+
+    <section class="slide">
+        <img class="place" src="pictures/house-of-cards.jpg" alt="House of cards">
+    </section>
+
+    <section class="slide">
+        <h2>Компоненты</h2>
+        <p>TODO: Схема разбиения страницы на компоненты</p>
+    </section>
+
+    <section class="slide">
+        <h2>Преимущества компонентов</h2>
+        <ul>
+            <li>реиспользуемость</li>
+            <li>консистетность</li>
+            <li>поддерживаемость</li>
+        </ul>
+    </section>
+
+    <section class="slide">
+        <h2>Методология</h2>
+        <p class="shout shrink">БЭМ</p>
+        <p class="place bottom next"><a href="https://ru.bem.info/methodology/quick-start/">Документация по БЭМ</a></p>
+    </section>
+
+    <section class="slide">
+        <h2>БЭМ</h2>
+        <p>Мы используем часть БЭМ, описывающую принципы именования CSS-классов.</p>
+        <p>БЭМ-нотация:</p>
+        <p class="tc"><code>block__element--modifier</code></p>
+    </section>
+
+    <section class="slide">
+        <h2>БЭМ-блок</h2>
+        <blockquote>
+            <p>Функционально независимый компонент страницы, который может быть повторно использован. В HTML блоки представлены атрибутом <code>class</code>.</p>
+        </blockquote>
+    </section>
+
+    <section class="slide">
+        <h2>FE стандарты</h2>
+        <ul>
+            <li>Правила</li>
+            <li>Отличия от БЭМ</li>
+        </ul>
+    </section>
+
+    <section class="slide">
+        <h2>Проблемы компонентов</h2>
+        <ul>
+            <li>разметка в одном плохо контролируемом месте, стили в другом (js в третьем)</li>
+            <li>нужен источник правды - дизайн-система</li>
+        </ul>
     </section>
 
     <section class="slide">
