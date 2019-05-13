@@ -203,7 +203,6 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
             <li class="next">Есть псевдо-классы</li>
             <li class="next">Есть псевдо-элементы</li> 
             <li class="next">Есть media-queries</li>
-            <li class="next">Класс можно добавить к любому тегу</li>
             <li class="next">Низкая специфичность<span class="next">, но это не всегда</span></li>
             <li class="next">Можно реиспользовать<span class="next">, но это не точно</span></li>
         </ul>
@@ -264,6 +263,87 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
         <blockquote>
             <p>Функционально независимый компонент страницы, который может быть повторно использован. В HTML блоки представлены атрибутом <code>class</code>.</p>
         </blockquote>
+        <p class="tc"><code>&lt;button class="<mark>button</mark>"&gt;&lt;/button&gt;</code></p> 
+        <p class="note"><a href="https://ru.bem.info/methodology/quick-start/#%D0%91%D0%BB%D0%BE%D0%BA">Блок в БЭМ-документации</a></p>
+    </section>
+
+    <section class="slide">
+        <h2>Особенности блока</h2>
+        <ul>
+            <li>Название блока характеризует смысл («что это?» — menu, button), а не состояние («какой, как выглядит?» — red, big)</li>
+            <li>Блок не должен влиять на свое окружение, т. е. блоку не следует задавать внешнюю геометрию и позиционирование</li>
+            <li>В CSS по БЭМ также не рекомендуется использовать селекторы по тегам или id</li>
+        </ul>
+    </section>
+
+    <section class="slide">
+        <h2>Вложенность блоков</h2>
+        <ul>
+            <li>Блоки можно вкладывать друг в друга</li>
+            <li>Допустима любая вложенность блоков</li>
+        </ul>
+        <pre><code>&lt;header class="header"&gt;
+    &lt;div class="logo"&gt;&lt;/div&gt;
+    &lt;form class="search-form"&gt;&lt;/form&gt;
+&lt;/header&gt;
+        </code></pre>
+    </section>
+
+    <section class="slide">
+        <h2>БЭМ-элемент</h2>
+        <blockquote>
+            <p>Составная часть блока, которая не может использоваться в отрыве от него.</p>
+        </blockquote>
+        <p class="tc"><code>&lt;span class="<mark>button__icon</mark>"&gt;&lt;/span&gt;</code></p>
+        <p class="note"><a href="https://ru.bem.info/methodology/quick-start/#%D0%AD%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82">Элемент в БЭМ-документации</a></p>
+    </section>
+
+    <section class="slide">
+        <h2>Особенности элемента</h2>
+        <ul>
+            <li>Название элемента характеризует смысл («что это?» — item, text), а не состояние («какой, как выглядит?» — red, big)</li>
+            <li>Структура полного имени элемента соответствует схеме:<br><code>имя-блока__имя-элемента</code></li>
+        </ul>
+    </section>
+
+    <section class="slide">
+        <h2>Вложенность элементов</h2>
+        <ul>
+            <li>Элементы можно вкладывать друг в друга</li>
+            <li>Допустима любая вложенность элементов</li>
+            <li>Элемент — всегда часть блока, а не другого элемента. Это означает, что в названии элементов нельзя прописывать иерархию вида <code>block__elem1__elem2</code></li>
+        </ul>
+    </section>
+
+    <section class="slide">
+        <h2>Пример вложенности элементов - HTML</h2>
+        <pre><code>&lt;div class="<mark>block</mark>"&gt;
+    &lt;div class="<mark>block__elem1</mark>"&gt;
+        &lt;div class="<mark>block__elem2</mark>"&gt;
+            &lt;div class="<mark>block__elem3</mark>"&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+        </code></pre>
+    </section>
+
+    <section class="slide">
+        <h2>Пример вложенности элементов - CSS</h2>
+        <pre><code>.block {}
+.block__elem1 {}
+.block__elem2 {}
+.block__elem3 {}
+        </code></pre>
+    </section>
+
+    <section class="slide">
+        <h2>Принадлежность элементов</h2>
+        <p>Элемент — всегда часть блока и не должен использоваться отдельно от него</p>
+        <pre><code>&lt;form class="search-form"&gt;
+    &lt;input class="<mark>search-form__input</mark>"&gt;
+&lt;/form&gt;
+&lt;button class="<mark class="important">search-form__button</mark>"&gt;Weiter&lt;/button&gt;
+        </code></pre>
     </section>
 
     <section class="slide">
