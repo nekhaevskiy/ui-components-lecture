@@ -253,8 +253,8 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
 
     <section class="slide">
         <h2>БЭМ</h2>
-        <p>Мы используем часть БЭМ, описывающую принципы именования CSS-классов.</p>
-        <p>БЭМ-нотация:</p>
+        <p>Мы используем часть БЭМ, описывающую принципы именования CSS-классов, но с некоторыми отличиями.</p>
+        <p>БЭМ-нотация в нашем варианте:</p>
         <p class="tc"><code>block__element--modifier</code></p>
     </section>
 
@@ -264,7 +264,7 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
             <p>Функционально независимый компонент страницы, который может быть повторно использован. В HTML блоки представлены атрибутом <code>class</code>.</p>
         </blockquote>
         <p class="tc"><code>&lt;button class="<mark>button</mark>"&gt;&lt;/button&gt;</code></p> 
-        <p class="note"><a href="https://ru.bem.info/methodology/quick-start/#%D0%91%D0%BB%D0%BE%D0%BA">Блок в БЭМ-документации</a></p>
+        <p><a href="https://ru.bem.info/methodology/quick-start/#%D0%B1%D0%BB%D0%BE%D0%BA">Блок в БЭМ-документации</a></p>
     </section>
 
     <section class="slide">
@@ -272,7 +272,7 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
         <ul>
             <li>Название блока характеризует смысл («что это?» — menu, button), а не состояние («какой, как выглядит?» — red, big)</li>
             <li>Блок не должен влиять на свое окружение, т. е. блоку не следует задавать внешнюю геометрию и позиционирование</li>
-            <li>В CSS по БЭМ также не рекомендуется использовать селекторы по тегам или id</li>
+            <li>Структура полного имени блока соответствует схеме:<br><code>имя-блока</code></li>
         </ul>
     </section>
 
@@ -295,7 +295,7 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
             <p>Составная часть блока, которая не может использоваться в отрыве от него.</p>
         </blockquote>
         <p class="tc"><code>&lt;span class="<mark>button__icon</mark>"&gt;&lt;/span&gt;</code></p>
-        <p class="note"><a href="https://ru.bem.info/methodology/quick-start/#%D0%AD%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82">Элемент в БЭМ-документации</a></p>
+        <p><a href="https://ru.bem.info/methodology/quick-start/#%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82">Элемент в БЭМ-документации</a></p>
     </section>
 
     <section class="slide">
@@ -342,8 +342,63 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
         <pre><code>&lt;form class="search-form"&gt;
     &lt;input class="<mark>search-form__input</mark>"&gt;
 &lt;/form&gt;
+<span class="comment">&lt;!-- не верно: --&gt;</span>
 &lt;button class="<mark class="important">search-form__button</mark>"&gt;Weiter&lt;/button&gt;
         </code></pre>
+    </section>
+
+    <section class="slide">
+        <h2>Необязательность элементов</h2>
+        <p>Не у всех блоков должны быть элементы</p>
+        <pre><code>&lt;form class="search-form"&gt;
+    &lt;input class="input"&gt;
+    &lt;button class="button"&gt;Weiter&lt;/button&gt;
+&lt;/form&gt;
+        </code></pre>
+    </section>
+    
+    <section class="slide">
+        <h2>Когда создавать блок, когда — элемент?</h2>
+        <p>Если фрагмент кода может использоваться повторно и не зависит от реализации других компонентов страницы <b class="next">=> создавайте <mark>блок</mark></b></p>
+        <p>Если фрагмент кода не может использоваться самостоятельно, без родительской сущности (блока) <b class="next">=> создавайте <mark>элемент</mark></b></p>
+    </section>
+
+    <section class="slide">
+        <h2>БЭМ-модификатор</h2>
+        <blockquote>
+            <p>Cущность, определяющая внешний вид, состояние или поведение блока либо элемента</p>
+        </blockquote>
+        <p class="tc"><code>&lt;button class="<mark>button button--brand</mark>"&gt;&lt;/button&gt;</code></p>
+        <p><a href="https://ru.bem.info/methodology/quick-start/#%D0%BC%D0%BE%D0%B4%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%Dx0%BE%D1%80">Модификатор в БЭМ-документации</a></p>
+    </section>
+
+    <section class="slide">
+        <h2>Особенности модификатора</h2>
+        <ul>
+            <li>Название модификатора характеризует внешний вид («какой размер?», «какая тема?» — size_s, theme_islands), состояние («чем отличается от прочих?» — disabled, focused) и поведение («как ведет себя?», «как взаимодействует с пользователем?» — directions_left-top)</li>
+            <li>Структура полного имени модификатора соответствует схеме:
+                <ul>
+                    <li><code>имя-блока--имя-модификатора</code></li>
+                    <li><code>имя-блока__имя-элемента--имя-модификатора</code></li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <section class="slide">
+        <h2>Модификатор</h2>
+        <p>Модификатор может быть выражен как ключом:</p>
+        <p class="tc"><code>&lt;button class="button button--<mark>brand</mark>"&gt;&lt;/button&gt;</code></p>
+        <p>так и парой "ключ-значение":</p>
+        <p class="tc"><code>&lt;button class="button button--<mark>size_s</mark>"&gt;&lt;/button&gt;</code></p>
+    </section>
+
+    <section class="slide">
+        <h2>Модификатор нельзя использовать самостоятельно</h2>
+        <p>Модификатор не может использоваться в отрыве от модифицируемого блока или элемента. Модификатор должен изменять вид, поведение или состояние сущности, а не заменять ее.</p>
+        <pre><code>&lt;button class="<mark>button button--brand</mark>"&gt;&lt;/button&gt;
+<span class="comment">&lt;!-- не верно: --&gt;</span>
+&lt;button class="<mark class="important">button--brand</mark>"&gt;&lt;/button&gt;</code></pre>
     </section>
 
     <section class="slide">
