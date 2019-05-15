@@ -272,7 +272,8 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
         <ul>
             <li>Название блока характеризует смысл («что это?» — menu, button), а не состояние («какой, как выглядит?» — red, big)</li>
             <li>Блок не должен влиять на свое окружение, т. е. блоку не следует задавать внешнюю геометрию и позиционирование</li>
-            <li>Структура полного имени блока соответствует схеме:<br><code>имя-блока</code></li>
+            <li>В CSS по БЭМ не рекомендуется использовать селекторы по тегам или id</li>
+            <li>Структура полного имени блока соответствует схеме: <code>имя-блока</code></li>
         </ul>
     </section>
 
@@ -402,11 +403,45 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
     </section>
 
     <section class="slide">
-        <h2>FE стандарты</h2>
+        <h2>FE Standards</h2>
+        <p>FE Standards - версия БЭМа с некоторомыми адаптациями под Phoenix</p>
+        <p><a href="https://mywiki.telekom.de/pages/viewpage.action?pageId=795312175">CSS FE Standards на MyWiki</a></p>
+    </section>
+
+    <section class="slide">
+        <h2>Префиксы</h2>
         <ul>
-            <li>Правила</li>
-            <li>Отличия от БЭМ</li>
+            <li>
+                Обязательный префикс: <mark>phx-</mark> (<code>phx-popup</code>)
+            </li>
+            <li>
+                Необязательные префиксы
+                <ul>
+                    <li><mark>phx-js-</mark> javascript префикс (<code>phx-js-popup</code>)</li>
+                    <li><mark>phx-u-</mark> utility префикс (<code>phx-u-margin-t-1</code>)</li>
+                    <li><mark>phx-l-</mark> layout префикс (<code>phx-l-row</code>)</li>
+                    <li><mark>phx-h-</mark> hard префикс для !important (<code>phx-h-no-margin</code>)</li>
+                </ul>
+            </li>
         </ul>
+    </section>
+
+    <section class="slide">
+        <h2>Позиционирование блоков</h2>
+        <p>Мы не используем миксы из БЭМа, вместо них мы используем специальные модификаторы (вся внешняя геометрия зашита в них):</p>
+        <pre>
+            <code>&lt;div class="phx-block1"&gt;</code>
+            <code>    &lt;div class="phx-block2 <mark>phx-block2--inside_block1</mark>"&gt;&lt;/div&gt;</code>
+            <code>&lt;/div&gt;</code>
+        </pre>
+    </section>
+
+    <section class="slide">
+        <h2>Нельзя скрещивать блоки/элементы на одном HTML-теге</h2>
+        <p>Несколько блоков/элементов на одном теге - нельзя, несколько модификаторов одного блока/элемента - можно</p>
+        <pre>
+            <code></code>
+        </pre>
     </section>
 
     <section class="slide">
