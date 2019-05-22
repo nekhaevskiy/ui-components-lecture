@@ -62,7 +62,6 @@
                 text-align: center;
                 font-size: 70px;
             }
-
             #cover p {
                 margin: 10px 0 0;
                 text-align: center;
@@ -70,44 +69,10 @@
                 font-style: italic;
                 font-size: 20px;
             }
-
             #cover p a {
                 color: white;
             }
         </style>
-    </section>
-
-    <section class="slide">
-        <h2>Мы не пишем CSS</h2>
-        <p>Мы используем препроцессор <b>Sass</b> и пишем стили в синтаксисе <b>SCSS</b> (Sassy CSS)</p>
-        <ul>
-            <li><a href="https://sass-lang.com/">Документация по Sass</a></li>
-            <li><a href="https://stackoverflow.com/questions/5654447/whats-the-difference-between-scss-and-sass">В чем разница между SCSS и Sass?</a></li>
-        </ul>
-    </section>
-
-    <section class="slide">
-        <h2>Где лежат SCSS-файлы?</h2>
-        <p>Репозиторий <b>frontend</b>, далее:</p>
-        <ul>
-            <li>
-                "Legacy" стили
-                <br>
-                <i>PhoenixFront/Static/src/main/webapp/scss</i>
-            </li>
-            <li>
-                phx-стили
-                <br>
-                <i>PhoenixFront/Static/src/main/front/src/styles</i>
-            </li>
-        </ul>
-    </section>
-
-    <section class="slide">
-        <h2>Демо кнопки с uppercase</h2>
-        <p>
-            <a href="http://localhost:8090/fixed_line/checkout/new-customer/checkout_step2_fixedline.html">Fixedline Checkout Step 2</a>
-        </p>
     </section>
 
     <section class="slide">
@@ -155,7 +120,7 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
             <tr>
                 <td class="row">Нет реиспользуемости</td>
                 <td>
-                    <span class="next">Нужна точно такая же кнопка на другой странице</span>
+                    <span class="next">Дублирование кода, нельзя закэшировать</span>
                 </td>
             </tr>
             <tr>
@@ -268,100 +233,12 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
     </section>
 
     <section class="slide">
-        <h2>Особенности блока</h2>
-        <ul>
-            <li>Название блока характеризует смысл («что это?» — menu, button), а не состояние («какой, как выглядит?» — red, big)</li>
-            <li>Блок не должен влиять на свое окружение, т. е. блоку не следует задавать внешнюю геометрию и позиционирование</li>
-            <li>В CSS по БЭМ не рекомендуется использовать селекторы по тегам или id</li>
-            <li>Структура полного имени блока соответствует схеме: <code>имя-блока</code></li>
-        </ul>
-    </section>
-
-    <section class="slide">
-        <h2>Вложенность блоков</h2>
-        <ul>
-            <li>Блоки можно вкладывать друг в друга</li>
-            <li>Допустима любая вложенность блоков</li>
-        </ul>
-        <pre><code>&lt;header class="header"&gt;
-    &lt;div class="logo"&gt;&lt;/div&gt;
-    &lt;form class="search-form"&gt;&lt;/form&gt;
-&lt;/header&gt;
-        </code></pre>
-    </section>
-
-    <section class="slide">
         <h2>БЭМ-элемент</h2>
         <blockquote>
             <p>Составная часть блока, которая не может использоваться в отрыве от него.</p>
         </blockquote>
         <p class="tc"><code>&lt;span class="<mark>button__icon</mark>"&gt;&lt;/span&gt;</code></p>
         <p><a href="https://ru.bem.info/methodology/quick-start/#%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82">Элемент в БЭМ-документации</a></p>
-    </section>
-
-    <section class="slide">
-        <h2>Особенности элемента</h2>
-        <ul>
-            <li>Название элемента характеризует смысл («что это?» — item, text), а не состояние («какой, как выглядит?» — red, big)</li>
-            <li>Структура полного имени элемента соответствует схеме:<br><code>имя-блока__имя-элемента</code></li>
-        </ul>
-    </section>
-
-    <section class="slide">
-        <h2>Вложенность элементов</h2>
-        <ul>
-            <li>Элементы можно вкладывать друг в друга</li>
-            <li>Допустима любая вложенность элементов</li>
-            <li>Элемент — всегда часть блока, а не другого элемента. Это означает, что в названии элементов нельзя прописывать иерархию вида <code>block__elem1__elem2</code></li>
-        </ul>
-    </section>
-
-    <section class="slide">
-        <h2>Пример вложенности элементов - HTML</h2>
-        <pre><code>&lt;div class="<mark>block</mark>"&gt;
-    &lt;div class="<mark>block__elem1</mark>"&gt;
-        &lt;div class="<mark>block__elem2</mark>"&gt;
-            &lt;div class="<mark>block__elem3</mark>"&gt;&lt;/div&gt;
-        &lt;/div&gt;
-    &lt;/div&gt;
-&lt;/div&gt;
-        </code></pre>
-    </section>
-
-    <section class="slide">
-        <h2>Пример вложенности элементов - CSS</h2>
-        <pre><code>.block {}
-.block__elem1 {}
-.block__elem2 {}
-.block__elem3 {}
-        </code></pre>
-    </section>
-
-    <section class="slide">
-        <h2>Принадлежность элементов</h2>
-        <p>Элемент — всегда часть блока и не должен использоваться отдельно от него</p>
-        <pre><code>&lt;form class="search-form"&gt;
-    &lt;input class="<mark>search-form__input</mark>"&gt;
-&lt;/form&gt;
-<span class="comment">&lt;!-- не верно: --&gt;</span>
-&lt;button class="<mark class="important">search-form__button</mark>"&gt;Weiter&lt;/button&gt;
-        </code></pre>
-    </section>
-
-    <section class="slide">
-        <h2>Необязательность элементов</h2>
-        <p>Не у всех блоков должны быть элементы</p>
-        <pre><code>&lt;form class="search-form"&gt;
-    &lt;input class="input"&gt;
-    &lt;button class="button"&gt;Weiter&lt;/button&gt;
-&lt;/form&gt;
-        </code></pre>
-    </section>
-    
-    <section class="slide">
-        <h2>Когда создавать блок, когда — элемент?</h2>
-        <p>Если фрагмент кода может использоваться повторно и не зависит от реализации других компонентов страницы <b class="next">=> создавайте <mark>блок</mark></b></p>
-        <p>Если фрагмент кода не может использоваться самостоятельно, без родительской сущности (блока) <b class="next">=> создавайте <mark>элемент</mark></b></p>
     </section>
 
     <section class="slide">
@@ -374,38 +251,27 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
     </section>
 
     <section class="slide">
-        <h2>Особенности модификатора</h2>
+        <h2>FE Standards</h2>
+        <p>FE Standards - версия БЭМа с некоторомыми адаптациями под Phoenix</p>
+        <p><a href="https://mywiki.telekom.de/pages/viewpage.action?pageId=795312175">FE Standards на MyWiki</a></p>
+    </section>
+
+    <section class="slide">
+        <h2>Префиксы</h2>
         <ul>
-            <li>Название модификатора характеризует внешний вид («какой размер?», «какая тема?» — size_s, theme_islands), состояние («чем отличается от прочих?» — disabled, focused) и поведение («как ведет себя?», «как взаимодействует с пользователем?» — directions_left-top)</li>
-            <li>Структура полного имени модификатора соответствует схеме:
+            <li>
+                Обязательный префикс: <mark>phx-</mark> (<code>phx-popup</code>)
+            </li>
+            <li>
+                Необязательные префиксы
                 <ul>
-                    <li><code>имя-блока--имя-модификатора</code></li>
-                    <li><code>имя-блока__имя-элемента--имя-модификатора</code></li>
+                    <li><mark>phx-js-</mark> javascript префикс (<code>phx-js-popup</code>)</li>
+                    <li><mark>phx-u-</mark> utility префикс (<code>phx-u-margin-t-1</code>)</li>
+                    <li><mark>phx-l-</mark> layout префикс (<code>phx-l-row</code>)</li>
+                    <li><mark>phx-h-</mark> hard префикс для !important (<code>phx-h-no-margin</code>)</li>
                 </ul>
             </li>
         </ul>
-    </section>
-
-    <section class="slide">
-        <h2>Модификатор</h2>
-        <p>Модификатор может быть выражен как ключом:</p>
-        <p class="tc"><code>&lt;button class="button button--<mark>brand</mark>"&gt;&lt;/button&gt;</code></p>
-        <p>так и парой "ключ-значение":</p>
-        <p class="tc"><code>&lt;button class="button button--<mark>size_s</mark>"&gt;&lt;/button&gt;</code></p>
-    </section>
-
-    <section class="slide">
-        <h2>Модификатор нельзя использовать самостоятельно</h2>
-        <p>Модификатор не может использоваться в отрыве от модифицируемого блока или элемента. Модификатор должен изменять вид, поведение или состояние сущности, а не заменять ее.</p>
-        <pre><code>&lt;button class="<mark>button button--brand</mark>"&gt;&lt;/button&gt;
-<span class="comment">&lt;!-- не верно: --&gt;</span>
-&lt;button class="<mark class="important">button--brand</mark>"&gt;&lt;/button&gt;</code></pre>
-    </section>
-
-    <section class="slide">
-        <h2>FE Standards</h2>
-        <p>FE Standards - версия БЭМа с некоторомыми адаптациями под Phoenix</p>
-        <p><a href="https://mywiki.telekom.de/pages/viewpage.action?pageId=795312175">CSS FE Standards на MyWiki</a></p>
     </section>
 
     <section class="slide">
@@ -461,24 +327,6 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
     </section>
 
     <section class="slide">
-        <h2>Префиксы</h2>
-        <ul>
-            <li>
-                Обязательный префикс: <mark>phx-</mark> (<code>phx-popup</code>)
-            </li>
-            <li>
-                Необязательные префиксы
-                <ul>
-                    <li><mark>phx-js-</mark> javascript префикс (<code>phx-js-popup</code>)</li>
-                    <li><mark>phx-u-</mark> utility префикс (<code>phx-u-margin-t-1</code>)</li>
-                    <li><mark>phx-l-</mark> layout префикс (<code>phx-l-row</code>)</li>
-                    <li><mark>phx-h-</mark> hard префикс для !important (<code>phx-h-no-margin</code>)</li>
-                </ul>
-            </li>
-        </ul>
-    </section>
-
-    <section class="slide">
         <h2>Позиционирование блока в блоке</h2>
         <p>Мы не используем миксы из БЭМа, вместо них мы используем специальные модификаторы (вся внешняя геометрия зашита в них):</p>
         <pre>
@@ -488,6 +336,58 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
             <code>    &lt;/div&gt;</code>
             <code>&lt;/div&gt;</code>
         </pre>
+    </section>
+
+    <section class="slide">
+        <h2>Где лежат стилевые файлы?</h2>
+        <p>Репозиторий <b>frontend</b>, далее:</p>
+        <ul>
+            <li>
+                "Legacy" стили
+                <br>
+                <i>PhoenixFront/Static/src/main/webapp/scss</i>
+            </li>
+            <li>
+                phx-стили
+                <br>
+                <i>PhoenixFront/Static/src/main/front/src/styles</i>
+            </li>
+        </ul>
+    </section>
+
+    <section class="slide">
+        <h2>Мы не пишем CSS</h2>
+        <p>Мы используем препроцессор <b>Sass</b> (Syntactically Awesome Style Sheets) и пишем стили в синтаксисе <b>SCSS</b> (Sassy CSS)</p>
+        <ul>
+            <li><a href="https://sass-lang.com/">Документация по Sass</a></li>
+            <li><a href="https://stackoverflow.com/questions/5654447/whats-the-difference-between-scss-and-sass">В чем разница между SCSS и Sass?</a></li>
+        </ul>
+    </section>
+
+    <section class="slide">
+        <h2>Полезные возможности Sass</h2>
+        <ul>
+            <li class="next">Переменные => <i>_settings.scss</i></li>
+            <li class="next">Модульность => <i>phx-styles.scss</i></li>
+            <li class="next">Миксины => <i>_typography.scss</i></li>
+        </ul>
+    </section>
+
+    <section class="slide">
+        <h2>Вредные возможности Sass</h2>
+        <ul>
+            <li class="next">Использование <code>&</code> => <i>_account-balance.scss:1</i></li>
+            <li class="next">Вложенность => <i>_account-balance.scss:141</i></li>
+            <li class="next">@extend => <a href="http://localhost:8090/fixedline/basket/basket.html">phx-basket-notification__link</a></li>
+            <li class="next">Программирование на Sass => <i>_font-face.scss</i></li>
+        </ul>
+    </section>
+
+    <section class="slide">
+        <h2>Демо кнопки с uppercase</h2>
+        <p>
+            <a href="http://localhost:8090/fixedline/basket/basket.html">Поменяем заглавные буквы на строчные</a>
+        </p>
     </section>
 
     <section class="slide">
