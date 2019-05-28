@@ -37,6 +37,15 @@
         .tc {
             text-align: center;
         }
+        .wrapper .magenta {
+            background-color: #e20074;
+        }
+        .magenta {
+            background-color: #e20074;
+        }
+        .blue {
+            background-color: blue;
+        }
     </style>
 </head>
 <body class="shower list">
@@ -100,36 +109,101 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
         <h2>Но есть проблемы...</h2>
         <table>
             <tr>
-                <td class="row">Нет псевдо-классов</td>
+                <td>Нет псевдо-классов</td>
                 <td>
                     <span class="next">Нельзя стилизовать случай при наведении</span>
                 </td>
             </tr>
             <tr>
-                <td class="row">Нет псевдо-элементов</td>
+                <td>Нет псевдо-элементов</td>
                 <td>
                     <span class="next">Нельзя добавить иконку в <code>::before</code></span>
                 </td>
             </tr>
             <tr>
-                <td class="row">Нет media-queries</td>
+                <td>Нет media-queries</td>
                 <td>
                     <span class="next">Нельзя изменить только для мобильных</span>
                 </td>
             </tr>
             <tr>
-                <td class="row">Нет реиспользуемости</td>
+                <td>Нет реиспользуемости</td>
                 <td>
-                    <span class="next">Дублирование кода, нельзя закэшировать</span>
-                </td>
-            </tr>
-            <tr>
-                <td class="row">Специфичность</td>
-                <td>
-                    <span class="next">Что такое специфичность?</span>
+                    <span class="next">Дублирование кода, нельзя закешировать</span>
                 </td>
             </tr>
         </table>
+    </section>
+
+    <section class="slide">
+        <h2>Классы</h2>
+        <div class="btn-wrapper">
+            <input type="submit" value="Weiter" class="btn">
+        </div>
+        <pre>
+            <code>&lt;input type="submit" value="Weiter" <mark>class="btn"</mark>&gt;</code>
+        </pre>
+        <b>CSS:</b>
+        <pre>
+            <code>.btn {</code>
+            <code>    color: #ffffff;</code>
+            <code>    ...</code>
+        </pre>
+    </section>
+
+    <section class="slide">
+        <h2>Проблемы решены!</h2>
+        <table>
+            <tr>
+                <td>Есть псевдо-классы</td>
+                <td>Можно стилизовать случай при наведении</td>
+            </tr>
+            <tr>
+                <td>Есть псевдо-элементы</td>
+                <td>Можно добавить иконку в <code>::before</code></td>
+            </tr>
+            <tr>
+                <td>Есть media-queries</td>
+                <td>Можно изменить только для мобильных</td>
+            </tr>
+            <tr>
+                <td>Есть реиспользуемость</td>
+                <td>DRY выполняется, CSS кешируется</td>
+            </tr>
+        </table>
+    </section>
+
+    <section class="slide">
+        <h2>Но не все...</h2>
+        <pre>
+            <code>&lt;input type="submit" value="Weiter" class="blue magenta"&gt;</code>
+        </pre>
+        <b>CSS:</b>
+        <pre>
+            <code>.magenta { background-color: #e20074; }</code>
+            <code>.blue { background-color: blue; }</code>
+        </pre>
+        <h3 class="tc">Какого цвета будет кнопка?</h3>
+        <div class="btn-wrapper next">
+            <input type="submit" value="Weiter" class="btn blue magenta">
+        </div>
+    </section>
+
+    <section class="slide">
+        <pre>
+            <code>&lt;div class="wrapper"&gt;</code>
+            <code>  &lt;input type="submit" value="Weiter" class="blue magenta"&gt;</code>
+            <code>&lt;/div&gt;</code>
+        </pre>
+        <b>CSS:</b>
+        <pre>
+            <code>.wrapper .magenta { background-color: #e20074; }</code>
+            <code>.blue { background-color: blue; }</code>
+        </pre>
+        <h3 class="tc">Какого цвета будет кнопка?</h3>
+        <div class="btn-wrapper wrapper next">
+            <input type="submit" value="Weiter" class="btn blue magenta">
+        </div>
     </section>
 
     <section class="slide">
@@ -144,33 +218,6 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
     <section class="slide">
         <h2>Демо Specificity Wars</h2>
         <p><a href="https://codepen.io/FranDias/details/LpoMMW">13 способов перебить background-color</a></p>
-    </section>
-
-    <section class="slide">
-        <h2>Классы</h2>
-        <div class="btn-wrapper">
-            <input type="submit" value="Weiter" class="btn">
-        </div>
-        <pre>
-            <code>&lt;input type="submit" value="Weiter" <mark>class="btn"</mark>&gt;</code>
-        </pre>
-        <p>CSS:</p>
-        <pre>
-            <code>.btn {
-    background-color: #e27004;
-    ...</code>
-        </pre>
-    </section>
-
-    <section class="slide">
-        <h2>Преимущества классов</h2>
-        <ul>
-            <li class="next">Есть псевдо-классы</li>
-            <li class="next">Есть псевдо-элементы</li> 
-            <li class="next">Есть media-queries</li>
-            <li class="next">Низкая специфичность<span class="next">, но это не всегда</span></li>
-            <li class="next">Можно реиспользовать<span class="next">, но это не точно</span></li>
-        </ul>
     </section>
 
     <section class="slide">
@@ -199,15 +246,6 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
     <section class="slide">
         <h2>Компоненты</h2>
         <p>TODO: Схема разбиения страницы на компоненты</p>
-    </section>
-
-    <section class="slide">
-        <h2>Преимущества компонентов</h2>
-        <ul>
-            <li>реиспользуемость</li>
-            <li>консистетность</li>
-            <li>поддерживаемость</li>
-        </ul>
     </section>
 
     <section class="slide">
@@ -283,19 +321,17 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
             <code>#id phx-block { ... }</code>
         </pre>
     </section>
-
+    
     <section class="slide">
-        <h2>Вкладывать селекторы друг в друга запрещено*</h2>
+        <h2>Создавать элементы элементов запрещено</h2>
         <pre>
-            <code><span class="comment">&lt;!-- не верно: --&gt;</span></code>
-            <code>.phx-parent .phx-child { ... }</code>
-            <code>.phx-parent > .phx-child { ... }</code>
-            <code>.phx-block p { ... }</code>
+            <code>&lt;div class="phx-popup"&gt;</code>
+            <code>  &lt;div class="phx-popup__header"&gt;</code>
+            <code>    &lt;h2 class="<mark class="important">phx-popup__header__title</mark>&gt;Incorrect Title&lt;/h2&gt;</code>
+            <code>    &lt;h2 class="<mark>phx-popup__title</mark>&gt;Correct Title&lt;/h2&gt;</code>
+            <code>  &lt;/div&gt;</code>
+            <code>&lt;/div&gt;</code>
         </pre>
-        <p class="note">
-            * Есть исключения - подробнее в 
-            <a href="https://mywiki.telekom.de/pages/viewpage.action?pageId=795312175">FE Standards</a>
-        </p>
     </section>
 
     <section class="slide">
@@ -305,6 +341,20 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
             <code>&lt;div class="phx-content phx-header"&gt;...&lt;/div&gt;</code>
             <code>&lt;div class="phx-header__title phx-header__icon"&gt;...&lt;/div&gt;</code>
             <code>&lt;div class="phx-content__icon phx-header__title&gt;...&lt;/div&gt;</code>
+        </pre>
+        <p class="note">
+            * Есть исключения - подробнее в 
+            <a href="https://mywiki.telekom.de/pages/viewpage.action?pageId=795312175">FE Standards</a>
+        </p>
+    </section>
+
+    <section class="slide">
+        <h2>Вкладывать селекторы друг в друга запрещено*</h2>
+        <pre>
+            <code><span class="comment">&lt;!-- не верно: --&gt;</span></code>
+            <code>.phx-parent .phx-child { ... }</code>
+            <code>.phx-parent > .phx-child { ... }</code>
+            <code>.phx-block p { ... }</code>
         </pre>
         <p class="note">
             * Есть исключения - подробнее в 
@@ -374,7 +424,7 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
     </section>
 
     <section class="slide">
-        <h2>Вредные возможности Sass</h2>
+        <h2>Вредные возможности Sass <span class="next">(IMHO)</span></h2>
         <ul>
             <li class="next">Использование <code>&</code> => <i>_account-balance.scss:1</i></li>
             <li class="next">Вложенность => <i>_account-balance.scss:141</i></li>
