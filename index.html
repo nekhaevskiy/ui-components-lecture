@@ -12,7 +12,7 @@
             font-style: normal;
             font-display: fallback;
             src: url("assets/telegrotesk-next-regular.woff2") format("woff2");
-        } 
+        }
         .shower {
             --slide-ratio: calc(16 / 9);
         }
@@ -24,14 +24,14 @@
             align-items: center;
         }
         .btn {
-            background-color: #e20074; 
-            color: #fff; 
-            border: 1px solid #b2005c; 
-            border-radius: 4px; 
-            padding: 6px 23px; 
-            font-size: 18px; 
-            line-height: 1.222; 
-            font-family: 'telegrotesk-next', 
+            background-color: #e20074;
+            color: #fff;
+            border: 1px solid #b2005c;
+            border-radius: 4px;
+            padding: 6px 23px;
+            font-size: 18px;
+            line-height: 1.222;
+            font-family: 'telegrotesk-next',
             sans-serif; cursor: pointer;
         }
         .tc {
@@ -46,6 +46,26 @@
         .blue {
             background-color: blue;
         }
+        .phoenix {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            z-index: -1;
+            transform: translate(-50%, -50%);
+            max-width: 70%;
+            max-height: 100%;
+        }
+        .image-center {
+            display: block;
+            margin: 0 auto;
+            height: 360px;
+        }
+        .slide::after {
+            background-image: url(assets/ribbon.svg)
+        }
+        .progress::before {
+            background-color: #e20074;
+        }
     </style>
 </head>
 <body class="shower list">
@@ -55,31 +75,32 @@
         <p>Yury Nekhaevskiy</p>
     </header>
 
-    <section class="slide" id="cover">
+    <section class="slide" id="cover" back>
         <h2>UI Components and Styles</h2>
         <p>Yury Nekhaevskiy (FE Developer, Team Cuba)</p>
         <figure>
-            <img class="cover" src="pictures/cover.jpg" alt="Hands on the orange typewriter in a park">
-            <figcaption class="copyright right white">
-                <a href="http://fiftyfootshadows.net/">© John Carey</a>
-            </figcaption>
+            <img class="phoenix" src="pictures/phoenix.jpg" alt="Lego Phoenix">
         </figure>
         <style>
             #cover h2 {
-                margin: 30px 0 0;
-                color: white;
+                margin: 370px 0 0;
+                color: var(--color-grey);
                 text-align: center;
                 font-size: 70px;
             }
             #cover p {
                 margin: 10px 0 0;
                 text-align: center;
-                color: white;
+                color: var(--color-grey);
                 font-style: italic;
                 font-size: 20px;
+                font-weight: 500;
             }
             #cover p a {
                 color: white;
+            }
+            #cover::after {
+                visibility: hidden;
             }
         </style>
     </section>
@@ -210,14 +231,18 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
         <h2>Что такое специфичность?</h2>
         <p>Браузер рассчитывает <b>специфичность</b> правил, чтобы решить какие CSS свойства применять к элементу</p>
         <ul>
+            <li><a href="https://habr.com/ru/post/137588/">CSS специфичность на Хабре</a></li>
             <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity">CSS специфичность на MDN</a></li>
-            <li><a href="https://specifishity.com/">CSS специфичность в картинках</a></li>
         </ul>
     </section>
 
     <section class="slide">
-        <h2>Демо Specificity Wars</h2>
-        <p><a href="https://codepen.io/FranDias/details/LpoMMW">13 способов перебить background-color</a></p>
+        <h2>CSS Specificity Wars</h2>
+        <ul>
+            <li><a href="https://stuffandnonsense.co.uk/archives/images/css-specificity-wars.png">Очень популярная картинка</a> и <a href="https://stuffandnonsense.co.uk/archives/css_specificity_wars.html">поясняющая статья</a></li>
+            <li><a href="https://codepen.io/FranDias/details/LpoMMW">13 способов перебить background-color</a></li>
+        </ul>
+        <p></p>
     </section>
 
     <section class="slide">
@@ -237,15 +262,12 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
 
     <section class="slide">
         <h2>Что напоминает этот код?</h2>
+        <img src="pictures/house-of-cards.jpg" alt="House of cards" class="next image-center">
     </section>
 
     <section class="slide">
-        <img class="place" src="pictures/house-of-cards.jpg" alt="House of cards">
-    </section>
-
-    <section class="slide">
-        <h2>Компоненты</h2>
-        <p>TODO: Схема разбиения страницы на компоненты</p>
+        <h2>Выход - компоненты</h2>
+        <img src="pictures/hardware-details.jpg" alt="Hardware Details Components" class="image-center">
     </section>
 
     <section class="slide">
@@ -266,7 +288,7 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
         <blockquote>
             <p>Функционально независимый компонент страницы, который может быть повторно использован. В HTML блоки представлены атрибутом <code>class</code>.</p>
         </blockquote>
-        <p class="tc"><code>&lt;button class="<mark>button</mark>"&gt;&lt;/button&gt;</code></p> 
+        <p class="tc"><code>&lt;button class="<mark>button</mark>"&gt;&lt;/button&gt;</code></p>
         <p><a href="https://ru.bem.info/methodology/quick-start/#%D0%B1%D0%BB%D0%BE%D0%BA">Блок в БЭМ-документации</a></p>
     </section>
 
@@ -321,7 +343,7 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
             <code>#id phx-block { ... }</code>
         </pre>
     </section>
-    
+
     <section class="slide">
         <h2>Создавать элементы элементов запрещено</h2>
         <pre>
@@ -343,7 +365,7 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
             <code>&lt;div class="phx-content__icon phx-header__title&gt;...&lt;/div&gt;</code>
         </pre>
         <p class="note">
-            * Есть исключения - подробнее в 
+            * Есть исключения - подробнее в
             <a href="https://mywiki.telekom.de/pages/viewpage.action?pageId=795312175">FE Standards</a>
         </p>
     </section>
@@ -357,7 +379,7 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
             <code>.phx-block p { ... }</code>
         </pre>
         <p class="note">
-            * Есть исключения - подробнее в 
+            * Есть исключения - подробнее в
             <a href="https://mywiki.telekom.de/pages/viewpage.action?pageId=795312175">FE Standards</a>
         </p>
     </section>
@@ -371,7 +393,7 @@ background-color: #e20074; border: 1px solid #b2005c; ..."</mark>&gt;</code>
             <code>.phx-block.phx-block--modifier { ... }</code>
         </pre>
         <p class="note">
-            * Есть исключения - подробнее в 
+            * Есть исключения - подробнее в
             <a href="https://mywiki.telekom.de/pages/viewpage.action?pageId=795312175">FE Standards</a>
         </p>
     </section>
